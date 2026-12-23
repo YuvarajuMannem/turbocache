@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TurboCache — LRU/LFU &amp; Stampede-Proof Cache</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/80">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div>
+        <h1 class="text-lg font-semibold text-amber-300">TurboCache</h1>
+        <p class="text-xs text-slate-400">O(1) LRU / LFU Eviction Engine + Singleflight Stampede Prevention</p>
+      </div>
+      <span id="healthBadge" class="text-xs px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Ready</span>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-12 gap-6">
+    <section class="md:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <h2 class="text-sm font-semibold text-amber-300">Stampede Simulator</h2>
+      <div>
+        <label class="text-xs text-slate-400">Eviction Policy</label>
+        <select id="policyInput" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm">
+          <option value="lru">LRU (Least Recently Used)</option>
+          <option value="lfu">LFU (Least Frequently Used)</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs text-slate-400">Concurrent Requests on Expired Key</label>
+        <input id="concInput" type="number" value="50" min="2" max="200" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+      </div>
+      <label class="flex items-center gap-2 text-xs text-emerald-300">
+        <input id="sfToggle" type="checkbox" checked /> Enable Singleflight Request Coalescing
+      </label>
+      <button id="runBtn" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 font-semibold text-sm transition">
+        Simulate Thundering Herd
+      </button>
+    </section>
+
+    <section class="md:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <h2 class="text-base font-semibold">Origin DB Protection Metrics</h2>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800"><div class="text-xs text-slate-400">Origin DB Fetches</div><div id="dbVal" class="text-2xl font-bold text-emerald-300">--</div></div>
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800"><div class="text-xs text-slate-400">Coalesced Requests</div><div id="coalVal" class="text-2xl font-bold text-amber-300">--</div></div>
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800"><div class="text-xs text-slate-400">Total Elapsed</div><div id="timeVal" class="text-2xl font-bold text-slate-100">--</div></div>
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800"><div class="text-xs text-slate-400">Active Policy</div><div id="polVal" class="text-2xl font-bold text-indigo-300">--</div></div>
+      </div>
+      <p id="summaryText" class="text-xs text-slate-400">Toggle Singleflight ON vs OFF to see 50 DB queries collapse into 1.</p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
